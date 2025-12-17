@@ -1,193 +1,160 @@
-AUTONOMOUS FIRE EXTINGUISHER ROBOT CAR
-Electronic Workshop–1 Project
+# Automatic Fire Extinguisher Robot
 
-Team Members:
-Het Selarka
-Prathish Ghosh
+An autonomous robotic system capable of detecting, navigating to, and extinguishing fires using Arduino-based components and sensors.
 
-Course: Electronic Workshop 1
-Institute: IIIT Hyderabad
-Date: December 2024
+## Team Members
+- Het Selarka
+- Prathish Ghosh
 
-PROJECT OVERVIEW
+## Project Overview
 
-This project involves the design and implementation of an autonomous fire extinguisher robot car capable of detecting fire, navigating towards it, and extinguishing it automatically. The robot integrates multiple sensors, actuators, and control logic to perform fire detection, directional movement, and controlled water spraying without human intervention.
+This project implements an intelligent fire-fighting robot that can autonomously detect flames in its environment, navigate toward the fire source, and extinguish it using a water pumping system. The robot combines multiple sensor inputs with motor control to create a fully automated fire suppression system.
 
-The project was developed as part of the Electronic Workshop 1 course to apply fundamental concepts of electronics, microcontrollers, sensors, motor control, and embedded systems in a real-world problem.
+## Features
 
-PROBLEM STATEMENT
+- **Autonomous Fire Detection**: Uses three flame sensors and a temperature sensor to detect and locate fires
+- **Smart Navigation**: Moves toward detected flames while controlling speed and direction
+- **Precision Targeting**: Servo-controlled water nozzle for accurate fire suppression
+- **Temperature Monitoring**: MLX 90614 thermostat ensures proximity before water discharge
+- **Automated Water Pumping**: Relay-controlled submersible pump for effective fire extinguishing
 
-To develop an automatic fire extinguisher robot capable of:
+## Components Used
 
-Detecting the presence of fire
+### Main Components
+- **ESP32 Microcontroller** - Central processing unit
+- **Dual Shaft DC Motors (5V)** - Wheel drive system
+- **L298N Motor Driver Module** - Motor control and speed regulation
+- **Flame Sensors (x3)** - IR-based fire detection
+- **MLX 90614 Temperature Sensor** - Proximity and heat detection
+- **Servo SG90** - Water nozzle angle control
+- **5V Relay Module** - Pump power control
+- **Horizontal Mini Submersible DC Pump** - Water delivery system
+- **Water Tank** - Lightweight portable water storage
 
-Moving autonomously toward the fire source
+### Component Details
 
-Extinguishing the fire using a water pumping mechanism
+#### L298N Motor Driver
+- **ENA & ENB**: Speed control pins for Motor A and Motor B
+- **IN1 & IN2**: Direction control for Motor A
+- **IN3 & IN4**: Direction control for Motor B
 
-The system must integrate sensing, decision-making, actuation, and control in a coordinated manner.
+#### 5V Relay Module
+- **NO (Normally Open)**: Closes when signal is provided
+- **COM (Common Contact)**: Connects to the load
+- **NC (Normally Closed)**: Opens when relay is activated
+- **Signal Pin**: Controls relay activation (active high/low)
 
-AIM OF THE PROJECT
+## How It Works
 
-The primary aim of this project is to gain hands-on experience with electronic components and embedded systems by building a complete working system from first principles.
+### Fire Detection
+The robot uses three flame sensors to detect infrared radiation emitted by flames. These sensors work on the principle of detecting IR signatures characteristic of fire, providing quick response times and effective flame location.
 
-The objectives include:
+### Navigation System
+1. Flame sensors continuously scan the environment
+2. When fire is detected, the robot determines the direction based on which sensor(s) are triggered
+3. L298N motor driver controls wheel speed and direction to move toward the fire
+4. Robot continues moving until temperature sensor confirms proximity to flame
 
-Learning practical usage of microcontrollers and sensors
+### Fire Suppression
+1. MLX 90614 temperature sensor monitors ambient temperature
+2. When temperature threshold is reached, indicating close proximity to fire:
+   - 5V relay activates the water pump
+   - Servo motor sweeps the water nozzle across a wide angle
+   - Water is sprayed to extinguish the flame
+3. System continues operation until fire is suppressed
 
-Understanding motor control using driver modules
+## System Architecture
 
-Implementing real-time decision logic using sensor inputs
+```
+Fire Detection (Flame Sensors) → ESP32 Microcontroller
+                                      ↓
+Temperature Monitoring ← → Decision Making → Motor Control (L298N)
+                                      ↓
+                           Water Pump Control (Relay + Servo)
+```
 
-Building an integrated electromechanical system
+## Setup and Installation
 
-SYSTEM DESCRIPTION
+### Hardware Assembly
+1. Mount DC motors to robot chassis with wheels
+2. Connect motors to L298N driver module
+3. Install three flame sensors at strategic angles
+4. Mount temperature sensor at front of robot
+5. Secure water tank and install submersible pump
+6. Attach servo motor with water delivery pipe
+7. Connect all components to ESP32 according to circuit schematic
 
-The fire extinguisher robot consists of the following major subsystems:
+### Software Requirements
+- Arduino IDE
+- ESP32 board support package
+- Required libraries:
+  - Servo library
+  - Motor control libraries
+  - Temperature sensor libraries
 
-Fire Detection System
-The robot uses multiple flame sensors along with a temperature sensor to detect the presence and direction of fire.
+### Programming
+1. Upload the provided Arduino sketch to ESP32
+2. Configure sensor threshold values
+3. Calibrate motor speeds and servo angles
+4. Test individual components before full system integration
 
-Flame sensors detect infrared radiation emitted by flames
+## Operation
 
-Temperature sensor confirms proximity to the fire source
+1. Power on the robot
+2. Place robot in operational area
+3. Robot will autonomously:
+   - Scan for fires using flame sensors
+   - Navigate toward detected flames
+   - Position itself at optimal distance
+   - Activate water pump and spray system
+   - Extinguish the fire
 
-Multiple sensors allow directional detection
+## Project Goals
 
-Autonomous Navigation
+This project demonstrates practical implementation of concepts learned in electronic lab sessions, including:
+- Microcontroller programming
+- Sensor integration and signal processing
+- Motor control and autonomous navigation
+- Relay-based power management
+- System integration and debugging
 
-The robot moves using DC motors mounted on wheels
-
-An L298N motor driver controls motor direction and speed
-
-Based on sensor input, the robot turns left, right, or moves forward to approach the fire
-
-Fire Extinguishing Mechanism
-
-A water tank mounted on the robot stores water
-
-A submersible DC pump pumps water through a pipe
-
-A servo motor controls the direction of the water spray
-
-A relay module is used to safely power the pump
-
-COMPONENTS USED
-
-ESP32 microcontroller
-
-Dual shaft DC motors (5V)
-
-Flame sensors (multiple units)
-
-Temperature sensor (MLX90614)
-
-L298N motor driver module
-
-5V relay module
-
-Horizontal mini submersible DC water pump
-
-Servo motor (SG90)
-
-Water container (tank)
-
-Power supply and wiring
-
-WORKING PRINCIPLE
-
-The robot continuously reads inputs from the flame sensors and temperature sensor.
-
-If no flame is detected, the robot moves forward and scans the surroundings.
-
-If a flame sensor detects fire, the robot moves in the corresponding direction.
-
-As the robot approaches the fire, the temperature sensor confirms proximity.
-
-Once the temperature crosses a threshold, the water pump is activated using the relay.
-
-The servo motor sweeps the water nozzle across a defined angle to extinguish the fire.
-
-After extinguishing the fire, the pump stops automatically.
-
-CONTROL LOGIC FLOW
-
-Start system
-
-Read flame and temperature sensor inputs
-
-If flame detected:
-
-Move toward flame direction
-
-If temperature exceeds threshold:
-
-Activate water pump
-
-Sweep servo to spray water
-
-Continue until fire is extinguished
-
-RESULTS
+## Results
 
 The robot successfully:
+- Responds to flame sensor inputs and navigates toward fire sources
+- Controls motor speed and direction for precise movement
+- Activates water pumping system when temperature threshold is reached
+- Sweeps servo across wide angle for effective fire suppression
+- Extinguishes flames autonomously
 
-Detected fire using flame sensors
+## Demonstration
 
-Navigated toward the flame source
+Video demonstration available at: [Google Drive Link](https://drive.google.com/drive/folders/1Iqd6VbvxpgVU6201tv2WFGgbDEofTjz9?usp=sharing)
 
-Activated the water pump when close enough
+## Future Improvements
 
-Extinguished the fire using controlled water spraying
+- Add obstacle avoidance sensors
+- Implement GPS/mapping for larger areas
+- Integrate smoke detection for enhanced safety
+- Add wireless control and monitoring
+- Improve battery life and water capacity
 
-The system responded reliably to sensor inputs and demonstrated correct coordination between sensing, motion, and actuation.
+## References
 
-DEMONSTRATION
+- [Arduino Forum](https://forum.arduino.cc/)
+- [Simplilearn Arduino Projects](https://www.simplilearn.com/tutorials/programming-tutorial/best-arduino-projects-of-all-time)
+- [Reddit Arduino Community](https://www.reddit.com/r/arduino/)
+- [Elprocus Electronics Hub](https://www.elprocus.com)
+- YouTube tutorials and documentation
 
-A short video demonstration showing the working of the robot is available at:
+## License
 
-https://drive.google.com/drive/folders/1Iqd6VbvxpgVU6201tv2WFGgbDEofTjz9?usp=sharing
+This project was developed as part of Electronic Workshop 1 coursework.
 
-LEARNING OUTCOMES
+## Date
 
-Practical understanding of microcontrollers and Arduino/ESP32 programming
+December 02, 2024
 
-Experience with motor drivers and speed/direction control
+---
 
-Integration of sensors and actuators in a real-time system
-
-Understanding power management using relay modules
-
-Debugging and testing embedded hardware systems
-
-LIMITATIONS AND FUTURE IMPROVEMENTS
-
-Limited fire detection range
-
-Uses water only as extinguishing medium
-
-No obstacle avoidance system
-
-Possible improvements:
-
-Add ultrasonic sensors for obstacle avoidance
-
-Implement wireless monitoring or control
-
-Improve fire localization accuracy
-
-Use advanced extinguishing methods for different fire types
-
-REFERENCES
-
-Arduino Forum
-
-Simplilearn Arduino Tutorials
-
-Reddit Arduino Community
-
-Elprocus Electronics Tutorials
-
-YouTube Educational Resources
-
-This project demonstrates a complete embedded systems application combining sensing, control logic, actuation, and mechanical design to solve a real-world safety problem.
+For questions or contributions, please contact the team members.
